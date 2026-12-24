@@ -1,0 +1,27 @@
+import cors from "cors";
+import express from "express";
+import { env } from "./config/env.js";
+import { requireRole, verifyAuth } from "./middlewares/auth.js";
+import { errorHandler, notFound } from "./middlewares/errorHandler.js";
+
+export const app = express();
+
+app.use(cors({ origin: env.clientUrl }));
+app.use(express.json());
+
+app.get("/", (_req, res) => {
+  res.json({ message: "CaterSync API is running" });
+});
+
+app.get("/api/me", verifyAuth, (req, res) => {
+  res.json({ user: req.user });
+});
+
+app.get("/api/admin/ping", verifyAuth, requireRole("admin"), (_req, res) => {
+  res.json({ message: "Hello Admin" });
+});
+
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;

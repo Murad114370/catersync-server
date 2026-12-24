@@ -1,12 +1,6 @@
-import express from 'express';
+import { app } from "./app.js";
+import { connectDB } from "./config/db.js";
+import { env } from "./config/env.js";
 
-const app = express()
-const port = 5000
-
-app.get('/', (req, res) => {
-  res.send('Hello World!')
-})
-
-app.listen(port, () => {
-  console.log(`Server listening on port ${port}`)
-})
+await connectDB();
+app.listen(env.port, () => console.log(`Server: http://localhost:${env.port}`));
