@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-const CLIENT = "http://localhost:3000";
-const API = "http://localhost:5000";
+const CLIENT = process.env.CLIENT_URL ?? "http://localhost:3000";
+const API = process.env.API_URL ?? "http://localhost:5000";
 const email = `test${Date.now()}@example.com`;
 const password = "Test@12345";
 

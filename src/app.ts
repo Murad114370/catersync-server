@@ -3,6 +3,8 @@ import express from "express";
 import { env } from "./config/env.js";
 import { requireRole, verifyAuth } from "./middlewares/auth.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
+import { categoryRoutes } from "./modules/categories/category.routes.js";
+import { packageRoutes } from "./modules/packages/package.routes.js";
 
 export const app = express();
 
@@ -20,6 +22,9 @@ app.get("/api/me", verifyAuth, (req, res) => {
 app.get("/api/admin/ping", verifyAuth, requireRole("admin"), (_req, res) => {
   res.json({ message: "Hello Admin" });
 });
+
+app.use("/api/categories", categoryRoutes);
+app.use("/api/packages", packageRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
