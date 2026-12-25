@@ -5,6 +5,10 @@ import { requireRole, verifyAuth } from "./middlewares/auth.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 import { categoryRoutes } from "./modules/categories/category.routes.js";
 import { packageRoutes } from "./modules/packages/package.routes.js";
+import { bookingRoutes } from "./modules/bookings/booking.routes.js";
+import { notificationRoutes } from "./modules/notifications/notification.routes.js";
+
+
 
 export const app = express();
 
@@ -25,6 +29,8 @@ app.get("/api/admin/ping", verifyAuth, requireRole("admin"), (_req, res) => {
 
 app.use("/api/categories", categoryRoutes);
 app.use("/api/packages", packageRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
