@@ -7,12 +7,18 @@ import { categoryRoutes } from "./modules/categories/category.routes.js";
 import { packageRoutes } from "./modules/packages/package.routes.js";
 import { bookingRoutes } from "./modules/bookings/booking.routes.js";
 import { notificationRoutes } from "./modules/notifications/notification.routes.js";
+import { webhook } from "./modules/payments/payment.controller.js";
+import { paymentRoutes } from "./modules/payments/payment.routes.js";
 
 
 
 export const app = express();
 
 app.use(cors({ origin: env.clientUrl }));
+
+// অবশ্যই app.use(express.json()) এর উপরে
+app.post("/api/payments/webhook", express.raw({ type: "application/json" }), webhook);
+
 app.use(express.json());
 
 app.get("/", (_req, res) => {
@@ -31,6 +37,9 @@ app.use("/api/categories", categoryRoutes);
 app.use("/api/packages", packageRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/notifications", notificationRoutes);
+
+// notFound এর উপরে
+app.use("/api/payments", paymentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

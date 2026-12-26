@@ -6,4 +6,6 @@ export async function ensureIndexes() {
   await db.collection("packages").createIndex({ categoryId: 1, pricePerPerson: 1 });
   await db.collection("bookings").createIndex({ customerId: 1, createdAt: -1 });
   await db.collection("bookings").createIndex({ managerId: 1, status: 1 });
+  await db.collection("transactions").createIndex({ transactionId: 1 }, { unique: true });
+  await db.collection("transactions").createIndex({ sessionId: 1 }, { unique: true });
 }
