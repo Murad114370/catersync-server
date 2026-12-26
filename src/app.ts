@@ -9,6 +9,8 @@ import { bookingRoutes } from "./modules/bookings/booking.routes.js";
 import { notificationRoutes } from "./modules/notifications/notification.routes.js";
 import { webhook } from "./modules/payments/payment.controller.js";
 import { paymentRoutes } from "./modules/payments/payment.routes.js";
+import { reviewRoutes } from "./modules/reviews/review.routes.js";
+
 
 
 
@@ -40,6 +42,7 @@ app.use("/api/notifications", notificationRoutes);
 
 // notFound এর উপরে
 app.use("/api/payments", paymentRoutes);
+app.use("/api/reviews", reviewRoutes); 
 
 app.use(notFound);
 app.use(errorHandler);
